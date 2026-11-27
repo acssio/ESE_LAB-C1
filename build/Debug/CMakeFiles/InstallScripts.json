@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/alessio.ciardo/Documents/GIT/ESE_LABO-C1/build/Debug/cmake_install.cmake",
+		"C:/Users/alessio.ciardo/Documents/GIT/ESE_LABO-C1/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
