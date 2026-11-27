@@ -24,7 +24,7 @@
 #include "LCD_Driver.h"
 #include "LCD_GUI.h"
 //#include "logo.c"
-#include "angryRle.c"
+//#include "angryRle.c"  // compile separement (glob LCD), declare extern plus bas
 #include "vrt.h"
 #include "smallBmp.h"
 #include "decodeBitmap.h"
