@@ -26,10 +26,10 @@ uint32_t LCD_DrawBuffer(uint16_t * display, LCD_SCAN_DIR Scan_dir)
 	LCD_SetGramScanWay(Scan_dir);
 	LCD_SetWindows(0,0,128,128);
 
-		HAL_GPIO_WritePin(nCS_LCD_GPIO_Port,nCS_LCD_Pin,GPIO_PIN_RESET);
-		HAL_SPI_Transmit(&hspi2,(uint8_t *)display,128*128*2,500);
+    HAL_GPIO_WritePin(nCS_LCD_GPIO_Port,nCS_LCD_Pin,GPIO_PIN_RESET);
+    HAL_SPI_Transmit(&hspi2,(uint8_t *)display,128*128*2,500);
 //	HAL_SPI_Transmit_IT(&hspi2,(const uint8_t *)&display,128*128*2);
-		HAL_GPIO_WritePin(nCS_LCD_GPIO_Port,nCS_LCD_Pin,GPIO_PIN_SET);
+    HAL_GPIO_WritePin(nCS_LCD_GPIO_Port,nCS_LCD_Pin,GPIO_PIN_SET);
 	return 0;
 }
 /***********************************************************************************************************************
