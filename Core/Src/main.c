@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "spi.h"
+#include "stm32f7xx_hal_def.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -58,6 +59,17 @@ uint16_t buffer[BUFFER_SIZE];
 extern char logo[];
 extern char angryRle[];
 
+extern char f0[];
+extern char f1[];
+extern char f2[];
+extern char f3[];
+extern char f4[];
+extern char f5[];
+extern char f6[];
+extern char f7[];
+
+char* pictures[] = {f0,f1,f2,f3,f4,f5,f6,f7};
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -69,7 +81,7 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 int __io_putchar(int ch) {
-  HAL_UART_Transmit(&huart1, (uint8_t*) &ch, 1, 0xFFFF);
+  HAL_UART_Transmit(&huart1, (uint8_t*) &ch, 1, HAL_MAX_DELAY);
   return ch;
 }
 
@@ -119,8 +131,11 @@ int main(void)
   
   uint32_t lastTick = 0;
   uint32_t fps = 0;
+  uint32_t idx = 0;
 
-  setvbuf(stdout, null, _IONBF, 0);
+  setvbuf(stdout, NULL, _IONBF, 0);
+  SCB_EnableICache(); // Enable Instruction cache
+  SCB_EnableDCache(); // Enable Data cache
 
   /* USER CODE END 2 */
 
@@ -128,10 +143,13 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    SCB_EnableICache(); // Enable Instruction cache
     fps ++;
+    idx ++;
 
     // Draw the bitmap
-    BMP_STRUCT* bmpPointer = (BMP_STRUCT*)isometric_pixel_0009;
+    BMP_STRUCT* bmpPointer = (BMP_STRUCT*)pictures[idx %  sizeof(pictures) / sizeof(pictures[0])];
+
     DrawBmp(bmpPointer,20,40,buffer);
     LCD_DrawBuffer(buffer, U2D_L2R);
 

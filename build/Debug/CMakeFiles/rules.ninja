@@ -68,6 +68,15 @@ rule RERUN_CMAKE
 
 
 #############################################
+# Rule for re-checking globbed directories.
+
+rule VERIFY_GLOBS
+  command = C:\Users\alessio.ciardo\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe -P C:\Users\alessio.ciardo\Documents\GIT\ESE_LAB-C1\build\Debug\CMakeFiles\VerifyGlobs.cmake
+  description = Re-checking globbed directories...
+  generator = 1
+
+
+#############################################
 # Rule for cleaning additional files.
 
 rule CLEAN_ADDITIONAL
